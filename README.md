@@ -14,14 +14,14 @@ Secrets in diesem Repo (Settings → Secrets and variables → Actions):
 | Secret | Inhalt |
 |---|---|
 | `ZIEL_REPO` | `besitzer/name` des überwachten Repos |
-| `WAECHTER_TOKEN` | fine-grained Token, nur für dieses eine Repo, nur **Actions: Read and write** |
+| `WAECHTERTOKEN` | fine-grained Token, nur für dieses eine Repo, nur **Actions: Read and write** |
 
 Danach den Workflow unter Actions einschalten und einmal von Hand starten.
 
 ## Betrieb
 
 - **Token abgelaufen:** Der Wächter endet rot mit „Token abgelaufen?“. Neues Token als
-  `WAECHTER_TOKEN` hinterlegen.
+  `WAECHTERTOKEN` hinterlegen.
 - **Nach 60 Tagen ohne Aktivität** in diesem Repo schaltet GitHub den Cron ab. Zu sehen unter
   Actions → Wächter. Einschalten: dort „Enable workflow“ oder `gh workflow enable waechter.yml`.
 - Das Repo ist öffentlich, damit es keine Actions-Minuten kostet. Die Ausgabe enthält darum nur

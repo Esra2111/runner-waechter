@@ -22,6 +22,6 @@ jobs:
           persist-credentials: false
       - name: Wartende Jobs prüfen
         env:
-          GH_TOKEN: ${{ secrets.WAECHTER_TOKEN }}
+          GH_TOKEN: ${{ secrets.WAECHTERTOKEN }}
           ZIEL_REPO: ${{ secrets.ZIEL_REPO }}
         run: ./waechter.sh
