@@ -1,0 +1,27 @@
+name: Wächter
+
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: waechter
+
+jobs:
+  waechter:
+    name: Hängende Läufe abbrechen
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Wartende Jobs prüfen
+        env:
+          GH_TOKEN: ${{ secrets.WAECHTER_TOKEN }}
+          ZIEL_REPO: ${{ secrets.ZIEL_REPO }}
+        run: ./waechter.sh
